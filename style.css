@@ -1,0 +1,154 @@
+
+        /* Styles de base pour empêcher le défilement natif et préparer le conteneur de swipe */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Désactive le scroll vertical classique */
+            background-color: #F8FAFC; /* mercato-bg */
+            color: #0F172A; /* mercato-black */
+            font-family: 'Inter', sans-serif;
+            touch-action: pan-y; /* Permet certains gestes natifs mais bloque le pan horizontal pour notre swipe custom */
+        }
+
+        #app-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh; /* Dynamic viewport height pour mobile */
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* La piste qui contient tous les slides et qui va se déplacer de gauche à droite */
+        #slider-track {
+            display: flex;
+            height: 100%;
+            width: 100%; /* Sera ajusté via JS */
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
+            cursor: grab;
+        }
+        
+        #slider-track:active {
+            cursor: grabbing;
+        }
+
+        /* Un slide individuel (prend 100% de la largeur de l'écran) */
+        .slide {
+            flex: 0 0 100vw;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            /* Animation d'opacité pour les slides inactifs */
+            opacity: 0.3;
+            transform: scale(0.95);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        /* Le slide actuellement affiché */
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* La carte de contenu à l'intérieur d'un slide */
+        .card-content {
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 600px;
+            max-height: 85vh;
+            overflow-y: auto; /* Permet le scroll interne si le texte est exceptionnellement long sur petit écran */
+            box-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.1);
+            border: 1px solid rgba(209, 211, 212, 0.3); /* mercato-gray ultra léger */
+            /* Cacher la scrollbar pour un look épuré */
+            scrollbar-width: none; 
+        }
+        .card-content::-webkit-scrollbar { display: none; }
+
+        /* Menu Overlay (Glassmorphism) */
+        #menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            padding: 80px 20px 20px 20px;
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        #menu-overlay.open {
+            transform: translateY(0);
+        }
+
+        .menu-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #D1D3D4;
+            font-size: 1.125rem;
+            color: #0F172A;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+        .menu-item:hover, .menu-item.active-link {
+            color: #29AAE1;
+            font-weight: 600;
+        }
+
+        /* Header fixe pour le menu hamburger */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 60;
+            pointer-events: none; /* Laisse passer les clics sauf sur le bouton */
+        }
+        
+        #menu-btn {
+            pointer-events: auto;
+            background: white;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        #menu-btn:active { transform: scale(0.9); }
+
+        /* Custom list markers */
+        ul.custom-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        ul.custom-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #29AAE1; /* mercato-blue */
+            font-size: 1.5rem;
+            line-height: 1.5rem;
+            top: -2px;
+        }

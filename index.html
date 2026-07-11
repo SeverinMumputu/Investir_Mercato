@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Investir Mercato</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mercato: {
+                            blue: '#29AAE1',
+                            gray: '#D1D3D4',
+                            white: '#FFFFFF',
+                            black: '#0F172A',
+                            bg: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 40px -10px rgba(15, 23, 42, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+<div id="app-container">
+    
+    <!-- Header avec Logo (Texte) et Hamburger -->
+    <header>
+        <div class="font-extrabold text-2xl tracking-tighter text-mercato-black drop-shadow-md bg-white/50 backdrop-blur-sm px-3 py-1 rounded-lg pointer-events-auto">
+            MERCATO<span class="text-mercato-blue">.</span>
+        </div>
+        <button id="menu-btn" aria-label="Menu" class="text-mercato-black hover:text-mercato-blue">
+            <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            <svg id="close-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+    </header>
+
+    <!-- Overlay Menu -->
+    <nav id="menu-overlay">
+        <div class="max-w-2xl mx-auto w-full">
+            <h2 class="text-xs font-bold text-mercato-gray uppercase tracking-widest mb-4">Sommaire du Pitch</h2>
+            <div id="menu-items-container" class="flex flex-col">
+                <!-- Généré par JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteneur Principal des Slides -->
+    <div id="slider-track">
+        
+        <!-- BLOC 1 -->
+        <div class="slide" data-title="Le problème du marché">
+            <div class="card-content">
+                <div class="text-sm font-semibold text-mercato-blue tracking-wider uppercase mb-2"></div>
+                <h1 class="text-3xl md:text-4xl font-bold mb-6 text-mercato-black leading-tight">Le problème du marché</h1>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    En République démocratique du Congo, dans de nombreuses localités, l'achat des unités et forfaits téléphoniques s'effectue majoritairement par <span class="font-semibold text-mercato-black">déplacements physiques</span>.
+                </p>
+                <p class="text-lg text-gray-600 leading-relaxed mt-4">
+                    Les clients doivent se rendre dans une cabine, et ce, malgré certaines avancées technologiques à l'exemple d'applications télécom existantes (M-pesa, Max it, etc.).
+                </p>
+            </div>
+        </div>
+
+        <!-- BLOC 2 -->
+        <div class="slide" data-title="Les conséquences">
+            <div class="card-content">
+                <div class="text-sm font-semibold text-mercato-blue tracking-wider uppercase mb-2"></div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-mercato-black leading-tight">Les conséquences</h2>
+                <div class="p-6 bg-red-50 rounded-xl border border-red-100">
+                    <p class="text-lg text-gray-700 leading-relaxed font-medium">
+                        Cette démarche d'achat par déplacement physique implique plusieurs problèmes et limites majeurs pour le consommateur au quotidien :
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOC 3 -->
+        <div class="slide" data-title="Manque de proximité">
+            <div class="card-content">
+                <div class="text-sm font-semibold text-mercato-blue tracking-wider uppercase mb-2"></div>
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 text-mercato-black leading-tight">Le manque de cabines à proximité <br> & l'indisponibilité de cabines aux heures tardives</h2>
+                <ul class="custom-list text-lg text-gray-600 space-y-4">
+                    <li><strong class="text-mercato-black">Absence de points de vente</strong> à proximité immédiate</li>
+                    <li><strong class="text-mercato-black">Indisponibilité nocturne :</strong> Difficulté majeure de trouver des cabines ouvertes aux heures tardives pour des urgences.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BLOC 4 -->
+        <div class="slide" data-title="Attente et lenteur">
+            <div class="card-content">
+                <div class="text-sm font-semibold text-mercato-blue tracking-wider uppercase mb-2"></div>
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 text-mercato-black leading-tight">Attente longue pour acheter les unités</h2>
+                <div class="flex items-center mb-6 text-mercato-blue opacity-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Les clients subissent <strong class="text-mercato-black">plusieurs minutes d’attente</strong>.
+                </p>
+                <p class="text-lg text-gray-600 leading-relaxed mt-2">
+                    Le service devient extrêmement lent en cas de forte affluence de clients autour des petites cabines de rue.
+                </p>
+            </div>
+        </div>
+
+        <!-- BLOC 5 -->
+        <div class="slide" data-title="Dépendance météo">
+            <div class="card-content">
+                <div class="text-sm font-semibold text-mercato-blue tracking-wider uppercase mb-2"></div>
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 text-mercato-black leading-tight">Dépendance météo & Routes bloquées</h2>
+                <ul class="custom-list text-lg text-gray-600 space-y-4">
+                    <li><strong class="text-mercato-black">Incapacité de se recharger</strong> en cas de mauvais temps (fortes pluies, chaleur écrasante).</li>
+                    <li><strong class="text-mercato-black">Circulation empêchée</strong> à cause des routes devenues impraticables et inondées suite aux averses, bloquant l'accès aux cabines.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BLOC 6 : VIDÉO ILLUSTRÉE -->
+        <div class="slide" data-title="Illustration terrain">
+            <div class="card-content p-0 overflow-hidden">
+                <!-- Texte explicatif au-dessus de la vidéo -->
+                <div class="p-6 pb-4">
+                    <div class="text-sm font-semibold text-mercato-blue tracking-wider uppercase mb-2"></div>
+                    <p class="text-md text-gray-700 font-medium">Réalité du terrain : Conditions difficiles d'accès aux cabines lors des pluies à Kinshasa.</p>
+                    <p class="text-md text-gray-700 font-medium">Dans cette vidéo, les cabines se situent à droite.</p>
+                </div>
+                
+                <!-- Conteneur Vidéo Format 16:9 -->
+                <div class="relative w-full bg-slate-900" style="padding-top: 56.25%;"> <!-- 16:9 Aspect Ratio -->
+                    <!-- Véritable balise vidéo native -->
+                    <video class="absolute top-0 left-0 w-full h-full object-cover" controls playsinline preload="metadata">
+                        <!-- Remplacez le lien dans src par votre propre vidéo -->
+                        <source src="video.mp4" type="video/mp4">
+                        Votre navigateur ne supporte pas la lecture de vidéos.
+                    </video>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOC 7 : TRANSITION SUSPENSE -->
+        <div class="slide bg-mercato-blue" data-title="La Solution">
+            <div class="w-full flex items-center justify-center text-center p-8">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight drop-shadow-lg opacity-0 animate-fade-in" style="animation: fadeIn 1.5s forwards ease-in-out;">
+                    La solution
+                </h1>
+            </div>
+        </div>
+
+        <!-- BLOC 8 -->
+        <div class="slide" data-title="Découvrir Mercato">
+            <div class="card-content text-center">
+                <div class="text-sm font-semibold text-mercato-blue tracking-wider uppercase mb-4"></div>
+                <div class="mx-auto w-20 h-1 bg-mercato-blue mb-8 rounded-full"></div>
+                <h2 class="text-4xl font-extrabold mb-6 text-mercato-black">MERCATO</h2>
+                <p class="text-xl text-gray-700 leading-relaxed">
+                    Face aux problèmes rencontrés par les clients, nous offrons un <strong class="text-mercato-black">service rapide</strong> dans l’achat d’unités et forfaits.
+                </p>
+                <p class="text-lg text-mercato-blue font-semibold mt-6 bg-blue-50 py-3 px-4 rounded-xl inline-block">
+                    Réduit l'effort physique • Accessible 24H/24 • peu importe la météo
+                </p>
+            </div>
+        </div>
+
+        <!-- BLOC 9 -->
+        <div class="slide" data-title="Investir Mercato">
+            <div class="card-content">
+                <div class="text-sm font-semibold text-mercato-blue tracking-wider uppercase mb-2"></div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-mercato-black">Investir Mercato</h2>
+                <p class="text-xl text-gray-600 leading-relaxed border-l-4 border-mercato-blue pl-4 py-2">
+                    Mercato est une <strong class="text-mercato-black">plateforme numérique</strong> qui offre des solutions rapides en simplifiant l’achat d’unités et forfaits téléphoniques en RDC.
+                </p>
+            </div>
+        </div>
+
+        <!-- BLOC 10 -->
+        <div class="slide" data-title="Pourquoi nous ?">
+            <div class="card-content">
+                <div class="text-sm font-semibold text-mercato-blue tracking-wider uppercase mb-2"></div>
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 text-mercato-black leading-tight">Pourquoi choisir Mercato et pas les autres ?</h2>
+                <ul class="space-y-5 text-gray-700">
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-mercato-blue mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>Vise à résoudre les contraintes d'achat au Congo en <strong class="text-mercato-black">améliorant ce qui existe déjà</strong>.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-mercato-blue mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>Le marché est mature et consommateur. Mercato apporte un <strong class="text-mercato-black">service amélioré nettement désiré</strong> par ce marché.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-mercato-blue mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>Identification des faiblesses concurrentielles pour proposer un service rapide, <strong class="text-mercato-black">moins coûteux et 100% disponible</strong>.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BLOC 11 -->
+        <div class="slide" data-title="Le moment idéal">
+            <div class="card-content">
+                <div class="text-sm font-semibold text-mercato-blue tracking-wider uppercase mb-2"></div>
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-mercato-black leading-tight">Le moment idéal pour lancer Mercato</h2>
+                <p class="text-md text-gray-500 mb-6 italic">Le "maintenant ou jamais" justifié par 2 réalités kinoises :</p>
+                <div class="grid gap-4">
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                        <h3 class="font-bold text-mercato-blue mb-1 flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                            1. La Saison des Pluies
+                        </h3>
+                        <p class="text-sm text-gray-700">Kinshasa sera bientôt secoué par de fortes pluies. Face à cela, un client dépendant des cabines se retrouvera sans solution de recharge.</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <h3 class="font-bold text-mercato-black mb-1 flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                            2. Impraticabilité des routes
+                        </h3>
+                        <p class="text-sm text-gray-700">L'eau de pluie empêche la circulation et bloque physiquement la clientèle d'aller vers les points de vente physiques.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOC 12 -->
+        <div class="slide" data-title="Tendances du marché">
+            <div class="card-content text-center">
+                <div class="text-sm font-semibold text-mercato-blue tracking-wider uppercase mb-2"></div>
+                <h2 class="text-3xl font-bold mb-6 text-mercato-black">Tendances du marché</h2>
+                <div class="inline-flex items-center justify-center w-24 h-24 bg-blue-100 rounded-full mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#29AAE1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                </div>
+                <p class="text-xl text-gray-700 leading-relaxed">
+                    Grâce à la <strong class="text-mercato-blue">digitalisation croissante</strong>, le marché est prêt. Les clients consomment déjà ce produit quotidiennement (unités, forfaits).
+                </p>
+            </div>
+        </div>
+
+        <!-- BLOC 13 -->
+        <div class="slide" data-title="Fonctionnement">
+            <div class="card-content">
+                <div class="text-sm font-semibold text-mercato-blue tracking-wider uppercase mb-2"></div>
+                <h2 class="text-2xl font-bold mb-2 text-mercato-black">Fonctionnement de la plateforme</h2>
+                <p class="text-gray-500 mb-6 font-medium">Un achat en quelques clics :</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-700 font-medium">
+                    <div class="flex items-center bg-gray-50 p-3 rounded"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-mercato-blue text-white text-xs font-bold mr-3 shrink-0">1</span> Choix du réseau (Vodacom, Airtel...)</div>
+                    <div class="flex items-center bg-gray-50 p-3 rounded"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-mercato-blue text-white text-xs font-bold mr-3 shrink-0">2</span> Type de rechargement (Crédit/Internet)</div>
+                    <div class="flex items-center bg-gray-50 p-3 rounded"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-mercato-blue text-white text-xs font-bold mr-3 shrink-0">3</span> Affichage des offres correspondantes</div>
+                    <div class="flex items-center bg-gray-50 p-3 rounded"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-mercato-blue text-white text-xs font-bold mr-3 shrink-0">4</span> Sélection du bénéficiaire</div>
+                    <div class="flex items-center bg-gray-50 p-3 rounded"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-mercato-blue text-white text-xs font-bold mr-3 shrink-0">5</span> Paiement sécurisé</div>
+                    <div class="flex items-center bg-blue-50 border border-blue-100 p-3 rounded"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-mercato-blue text-white text-xs font-bold mr-3 shrink-0">6</span> Réception instantanée de l'achat</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOC 14 -->
+        <div class="slide" data-title="Besoin de financement">
+            <div class="card-content text-center">
+                <div class="text-sm font-semibold text-mercato-blue tracking-wider uppercase mb-2"></div>
+                <h2 class="text-3xl font-bold mb-6 text-mercato-black">Besoin de financement</h2>
+                <p class="text-lg text-gray-600 mb-8">Fonds destinés à accélérer le développement technologique et le lancement de la plateforme.</p>
+                
+                <div class="bg-gray-900 text-white p-8 rounded-2xl shadow-xl inline-block w-full">
+                    <div class="text-sm uppercase tracking-widest text-gray-400 mb-2">Objectif d'amorçage</div>
+                    <div class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-mercato-blue to-teal-400 mb-2">
+                        707 $
+                    </div>
+                    <div class="text-xl text-gray-300 font-medium">soit 1 591 000 FC</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOC 15 -->
+        <div class="slide" data-title="Nous Contacter">
+            <div class="card-content text-center">
+                <div class="text-sm font-semibold text-mercato-blue tracking-wider uppercase mb-2"></div>
+                <h2 class="text-4xl font-extrabold mb-4 text-mercato-black">Investir Mercato</h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    Nous sommes en recherche de partenaires potentiels et d'investisseurs visionnaires.
+                </p>
+                
+                <div class="mb-8">
+                    <p class="text-xl font-bold text-mercato-black mb-4">Prêt à rejoindre le navire Mercato ?</p>
+                </div>
+
+                <!-- Bouton WhatsApp Premium -->
+                <a href="https://wa.me/243992485106" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-full font-bold text-lg transition-all shadow-[0_8px_30px_rgb(37,211,102,0.3)] hover:shadow-[0_8px_30px_rgb(37,211,102,0.5)] transform hover:-translate-y-1 w-full sm:w-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="mr-3"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.463 1.065 2.876 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    Contacter sur WhatsApp
+                </a>
+                <p class="text-xs text-gray-400 mt-4">Cliquez pour ouvrir une discussion directe.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Indicateurs de progression (Dots) fixés en bas -->
+    <div id="pagination" class="fixed bottom-6 left-0 w-full flex justify-center gap-2 z-40 pointer-events-none px-4">
+        <!-- Généré par JS -->
+    </div>
+    
+    <!-- Astuce de navigation au premier chargement -->
+    <div id="swipe-hint" class="fixed bottom-16 left-0 w-full flex justify-center z-30 pointer-events-none opacity-100 transition-opacity duration-1000">
+        <div class="bg-black/70 text-white text-xs px-4 py-2 rounded-full backdrop-blur flex items-center shadow-lg">
+            <svg class="w-4 h-4 mr-2 animate-bounce-x" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            Balayez pour naviguer
+        </div>
+    </div>
+
+</div>
+
+<style>
+    /* Animation pour la transition suspense */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    
+    /* Animation pour l'indice de swipe */
+    @keyframes bounce-x {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(5px); }
+    }
+    .animate-bounce-x {
+        animation: bounce-x 1.5s infinite;
+    }
+</style>
+
+<script src="script.js"></script>
+
+</body>
+</html>
